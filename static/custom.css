@@ -1,0 +1,540 @@
+/* ============================================================
+   QA Test Report — modern, reader-friendly theme
+   Overrides the default pytest-html 4.x styles.
+   ============================================================ */
+
+:root {
+    --bg: #eef2f7;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --ink-soft: #475569;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --border-soft: #eef2f6;
+    --accent: #4f46e5;
+    --accent-2: #7c3aed;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --code-bg: #0f172a;
+    --code-ink: #e2e8f0;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+/* ------------------ Page shell ------------------ */
+html {
+    background:
+        radial-gradient(1200px 500px at 100% -10%, rgba(124, 58, 237, 0.08), transparent 60%),
+        radial-gradient(1000px 500px at -10% 0%, rgba(79, 70, 229, 0.08), transparent 55%),
+        var(--bg) !important;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    color: var(--ink) !important;
+    background: transparent !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+    padding: 32px 24px 64px !important;
+    -webkit-font-smoothing: antialiased !important;
+}
+
+/* ------------------ Header / title ------------------ */
+#title {
+    color: #ffffff !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    margin: 0 0 22px !important;
+    padding: 26px 30px !important;
+    border-radius: var(--radius) !important;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%) !important;
+    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.25) !important;
+}
+
+#title::after {
+    content: "Automated end-to-end QA results";
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+h2 {
+    color: var(--ink) !important;
+    font-weight: 700 !important;
+    font-size: 18px !important;
+    letter-spacing: -0.01em !important;
+    margin: 0 0 14px !important;
+}
+
+/* ------------------ Environment card ------------------ */
+#environment-header {
+    margin-bottom: 8px !important;
+}
+
+#environment-header h2 {
+    margin-bottom: 10px !important;
+}
+
+#environment {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow) !important;
+    padding: 8px 22px !important;
+    margin-bottom: 22px !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+}
+
+#environment td,
+#environment th {
+    border: none !important;
+    border-bottom: 1px solid var(--border-soft) !important;
+    padding: 11px 8px !important;
+    font-size: 14px !important;
+    vertical-align: top !important;
+}
+
+#environment tr:last-child td {
+    border-bottom: none !important;
+}
+
+#environment tr:nth-child(odd) {
+    background: transparent !important;
+}
+
+#environment td:first-child {
+    color: var(--muted) !important;
+    font-weight: 600 !important;
+    width: 200px !important;
+    white-space: nowrap !important;
+}
+
+/* ------------------ Summary card ------------------ */
+.summary {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow) !important;
+    padding: 24px !important;
+    margin-bottom: 22px !important;
+}
+
+/* Neutralize the nested/empty additional-summary blocks so they don't
+   render as stray empty cards (they also carry the .summary class) */
+.additional-summary,
+.summary .additional-summary.summary {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.summary__reload {
+    display: none !important;
+}
+
+.run-count {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: var(--ink) !important;
+    margin: 2px 0 4px !important;
+}
+
+.summary p.filter {
+    color: var(--muted) !important;
+    font-size: 13px !important;
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+    border: none !important;
+    background: none !important;
+    font-weight: 400 !important;
+}
+
+.controls {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    border-top: 1px solid var(--border-soft) !important;
+    padding-top: 18px !important;
+}
+
+.filters {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px 6px !important;
+}
+
+/* Result count badges */
+.summary .controls span {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 5px 12px !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+    font-size: 12.5px !important;
+    letter-spacing: 0.01em !important;
+    border: 1px solid transparent !important;
+}
+
+.summary .controls span.passed {
+    color: var(--green) !important;
+    background: var(--green-soft) !important;
+    border-color: #bbf7d0 !important;
+}
+
+.summary .controls span.failed,
+.summary .controls span.error {
+    color: var(--red) !important;
+    background: var(--red-soft) !important;
+    border-color: #fecaca !important;
+}
+
+.summary .controls span.skipped,
+.summary .controls span.xfailed,
+.summary .controls span.xpassed,
+.summary .controls span.rerun {
+    color: var(--amber) !important;
+    background: var(--amber-soft) !important;
+    border-color: #fde68a !important;
+}
+
+.filter[type="checkbox"] {
+    accent-color: var(--accent) !important;
+    width: 15px !important;
+    height: 15px !important;
+    margin: 0 1px 0 4px !important;
+    cursor: pointer !important;
+}
+
+/* Show/hide details buttons */
+.collapse button,
+#show_all_details,
+#hide_all_details {
+    background: #ffffff !important;
+    color: var(--accent) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    padding: 7px 14px !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+}
+
+.collapse button:hover,
+#show_all_details:hover,
+#hide_all_details:hover {
+    background: var(--accent) !important;
+    color: #ffffff !important;
+    border-color: var(--accent) !important;
+}
+
+/* ------------------ Results table ------------------ */
+#results-table {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    overflow: hidden !important;
+    box-shadow: var(--shadow) !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+    font-size: 14px !important;
+    color: var(--ink) !important;
+}
+
+#results-table th {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+    padding: 14px 16px !important;
+    text-align: left !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    border: none !important;
+}
+
+#results-table th.sortable {
+    cursor: pointer !important;
+}
+
+#results-table th.sortable:hover {
+    background: #1e293b !important;
+}
+
+#results-table td {
+    padding: 13px 16px !important;
+    border: none !important;
+    border-bottom: 1px solid var(--border-soft) !important;
+    vertical-align: middle !important;
+}
+
+.results-table-row:last-child .collapsible td {
+    border-bottom: none !important;
+}
+
+/* Zebra + hover on the collapsible (main) rows */
+tr.collapsible:hover td {
+    background: #f8fafc !important;
+}
+
+.col-testId {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace !important;
+    font-size: 12.5px !important;
+    color: var(--ink-soft) !important;
+    word-break: break-word !important;
+    line-height: 1.5 !important;
+}
+
+.col-result {
+    width: 110px !important;
+}
+
+.col-duration {
+    width: 100px !important;
+    color: var(--muted) !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+}
+
+.col-links {
+    width: 90px !important;
+}
+
+tr.collapsible {
+    cursor: pointer !important;
+}
+
+/* Row tinting by state (outcome class lives on the tbody) */
+.failed .collapsible td,
+.error .collapsible td {
+    background: var(--red-soft) !important;
+}
+
+.failed .collapsible:hover td,
+.error .collapsible:hover td {
+    background: #fee2e2 !important;
+}
+
+/* ------------------ Status badges (result cell) ------------------ */
+.col-result {
+    font-weight: 700 !important;
+}
+
+td.col-result {
+    color: transparent !important;
+    font-size: 0 !important;
+}
+
+td.col-result::before {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.4 !important;
+}
+
+.passed td.col-result::before {
+    content: "PASSED";
+    color: var(--green) !important;
+    background: var(--green-soft) !important;
+    box-shadow: inset 0 0 0 1px #bbf7d0 !important;
+}
+
+.failed td.col-result::before {
+    content: "FAILED";
+    color: var(--red) !important;
+    background: var(--red-soft) !important;
+    box-shadow: inset 0 0 0 1px #fecaca !important;
+}
+
+.error td.col-result::before {
+    content: "ERROR";
+    color: var(--red) !important;
+    background: var(--red-soft) !important;
+    box-shadow: inset 0 0 0 1px #fecaca !important;
+}
+
+.skipped td.col-result::before {
+    content: "SKIPPED";
+    color: var(--amber) !important;
+    background: var(--amber-soft) !important;
+    box-shadow: inset 0 0 0 1px #fde68a !important;
+}
+
+.xfailed td.col-result::before {
+    content: "XFAILED";
+    color: var(--amber) !important;
+    background: var(--amber-soft) !important;
+    box-shadow: inset 0 0 0 1px #fde68a !important;
+}
+
+.xpassed td.col-result::before {
+    content: "XPASSED";
+    color: var(--amber) !important;
+    background: var(--amber-soft) !important;
+    box-shadow: inset 0 0 0 1px #fde68a !important;
+}
+
+.rerun td.col-result::before {
+    content: "RERUN";
+    color: var(--amber) !important;
+    background: var(--amber-soft) !important;
+    box-shadow: inset 0 0 0 1px #fde68a !important;
+}
+
+/* ------------------ Extras row (log + media) ------------------ */
+tr.extras-row td.extra {
+    background: #f8fafc !important;
+    padding: 4px 16px 20px !important;
+    border-bottom: 1px solid var(--border-soft) !important;
+}
+
+/* Error output log — the readable, padded, non-full-bleed code block */
+.logwrapper {
+    max-height: 460px !important;
+    overflow-y: auto !important;
+    background: var(--code-bg) !important;
+    border-radius: 12px !important;
+    border: 1px solid #1e293b !important;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18) !important;
+    margin: 12px 0 !important;
+    max-width: 900px !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: #475569 transparent !important;
+}
+
+.logwrapper::-webkit-scrollbar {
+    width: 10px !important;
+    height: 10px !important;
+}
+
+.logwrapper::-webkit-scrollbar-thumb {
+    background: #334155 !important;
+    border-radius: 999px !important;
+    border: 2px solid var(--code-bg) !important;
+}
+
+/* Keep the base plugin's positioning (sticky + margin-left: calc(100% - 80px)
+   docks it top-right within .logwrapper) — only restyle its appearance.
+   Overriding top/right/margin-left here is what caused it to drift over
+   the log text instead of sitting cleanly in the corner. */
+.logwrapper .logexpander {
+    color: #cbd5e1 !important;
+    border: 1px solid #475569 !important;
+    border-radius: 6px !important;
+    background: rgba(15, 23, 42, 0.92) !important;
+    padding: 3px 8px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+.logwrapper .logexpander:hover {
+    color: #ffffff !important;
+    border-color: #94a3b8 !important;
+    background: rgba(30, 41, 59, 0.98) !important;
+}
+
+.logwrapper .log {
+    background: transparent !important;
+    color: var(--code-ink) !important;
+    border: none !important;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+    /* generous right padding keeps text clear of the sticky expand/collapse
+       button, which docks in this reserved zone via the base plugin's CSS */
+    padding: 20px 90px 22px 26px !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    tab-size: 2 !important;
+}
+
+/* ------------------ Screenshots / media ------------------ */
+div.media {
+    float: none !important;
+    width: auto !important;
+    max-width: 640px !important;
+    height: auto !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    box-shadow: var(--shadow-sm) !important;
+    overflow: hidden !important;
+    margin: 12px 0 !important;
+    padding: 8px !important;
+}
+
+.media-container {
+    height: auto !important;
+}
+
+.media-container__viewport img {
+    border-radius: 8px !important;
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+.media__name,
+.media__counter {
+    color: var(--muted) !important;
+    font-size: 12px !important;
+    padding: 6px 4px 2px !important;
+}
+
+.image img {
+    border-radius: 10px !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-sm) !important;
+    margin-top: 10px !important;
+    max-width: 640px !important;
+    width: 100% !important;
+    height: auto !important;
+}
+
+/* ------------------ Misc ------------------ */
+a {
+    color: var(--accent) !important;
+    text-decoration: none !important;
+}
+
+a:hover {
+    text-decoration: underline !important;
+}
+
+.col-links a {
+    display: inline-block !important;
+    margin-right: 8px !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+}
+
+/* Responsive: let the log use full width on small screens */
+@media (max-width: 720px) {
+    body { padding: 20px 14px 48px !important; }
+    #title { font-size: 24px !important; padding: 20px !important; }
+    .logwrapper { max-width: 100% !important; }
+    .col-duration, .col-links { width: auto !important; }
+}

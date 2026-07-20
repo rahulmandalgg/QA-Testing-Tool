@@ -1,0 +1,45 @@
+# Site config for suites/generic — drives base_url, pages, and thresholds
+# for every check in that suite. Run against this config with:
+#   python -m pytest suites/generic --site sites/demo_site.yaml
+#
+# This one reproduces the checks in suites/demo_site (the hardcoded example)
+# so you can see the same site tested both ways.
+
+name: demo_site
+base_url: https://the-internet.herokuapp.com
+
+# Every page checked by broken-links, accessibility, seo, performance,
+# and responsive tests.
+pages:
+  - /
+  - /login
+  - /dropdown
+
+seo:
+  max_title_length: 70
+
+performance:
+  max_load_time_ms: 5000
+
+accessibility:
+  fail_on_impact: [critical, serious]
+
+responsive:
+  mobile_viewport:
+    width: 375
+    height: 667
+
+# Optional. Omit this whole section to skip the login test (e.g. for a
+# site with no login form, or when you haven't collected selectors yet).
+login:
+  path: /login
+  username_selector: "#username"
+  password_selector: "#password"
+  submit_selector: "button[type='submit']"
+  valid_username: tomsmith
+  valid_password: SuperSecretPassword!
+  success_indicator: ".flash.success"
+  success_url_contains: /secure
+  invalid_username: wrong_user
+  invalid_password: wrong_password
+  error_indicator: ".flash.error"

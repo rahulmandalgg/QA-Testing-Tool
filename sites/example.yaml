@@ -1,0 +1,40 @@
+# Template for a new client. Copy this file, rename it, fill in the real
+# values, then run:
+#   python -m pytest suites/generic --site sites/<your_file>.yaml
+
+name: acme_corp
+base_url: https://www.example.com
+
+pages:
+  - /
+  - /about
+  - /contact
+
+seo:
+  max_title_length: 70
+
+performance:
+  max_load_time_ms: 5000
+
+accessibility:
+  fail_on_impact: [critical, serious]
+
+responsive:
+  mobile_viewport:
+    width: 375
+    height: 667
+
+# Delete this whole block if the site has no login form, or you haven't
+# gathered the selectors yet — the login test will be skipped automatically.
+login:
+  path: /login
+  username_selector: "#email"
+  password_selector: "#password"
+  submit_selector: "button[type='submit']"
+  valid_username: CHANGE_ME
+  valid_password: CHANGE_ME
+  success_indicator: ".welcome-banner"
+  success_url_contains: /dashboard
+  invalid_username: not_a_real_user
+  invalid_password: wrong_password
+  error_indicator: ".error-message"
