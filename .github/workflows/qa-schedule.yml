@@ -1,8 +1,8 @@
 name: Scheduled QA Run
 
 on:
-  schedule:
-    - cron: "0 6 * * *"   # every day at 06:00 UTC
+  #schedule:
+    #- cron: "0 6 * * *"   # every day at 06:00 UTC
   workflow_dispatch: {}     # allows manual "Run workflow" trigger
 
 jobs:
